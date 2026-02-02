@@ -14,7 +14,7 @@ def populate_database_with_desired_jobs(positions):
                     text(
                         f"insert into positions (url, description"
                         f", description_full) values ('{position['url']}'"
-                        f", '{descrition_processed}', '{descrition_processed}')"
+                        f", '{descrition_processed}', '{position['description_full']}')"
                     )
                 )
                 connection.commit()
@@ -39,25 +39,25 @@ def exec_command(params, command, domain="python", sudo=False):
 
 
 def populate_database_with_thecnical_jobs():
-    description1 = "jira manager senior dashboards career"
-    description2 = "jira developer python java postgres sql"
-    description3 = "jira tester qa pytest postman jmeter"
-    description4 = "ux figma design xd"
+    description1 = "Procuramos um Gerente Sênior de Projetos com experiência em Jira, dashboards e gestão de carreira profissional. Responsável por gerenciar equipes e coordenar projetos complexos."
+    description2 = "Desenvolvedor Full Stack com expertise em Python, Java, PostgreSQL e SQL. Experiência com Jira e metodologias ágeis. Trabalhe em projetos desafiadores!"
+    description3 = "QA Tester com experiência em Jira, testes automatizados com pytest, Postman e JMeter. Conhecimento em testes de performance e qualidade de software."
+    description4 = "Designer UX/UI com experiência em Figma, Adobe XD e prototipagem. Desenvolva interfaces incríveis com conhecimento de design responsivo."
     positions = [
         {
             "url": "www.position1.com",
             "description": description1,
-            "description_full": "some summary",
+            "description_full": "Procuramos um Gerente Sênior de Projetos com experiência em Jira, dashboards e gestão de carreira profissional. Responsável por gerenciar equipes e coordenar projetos complexos na empresa.",
         },
         {
             "url": "www.position2.com",
             "description": description2,
-            "description_full": "some summary",
+            "description_full": "Desenvolvedor Full Stack com expertise em Python, Java, PostgreSQL e SQL. Experiência com Jira e metodologias ágeis. Trabalhe em projetos desafiadores e inovadores!",
         },
         {
             "url": "www.position3.com",
             "description": description3,
-            "description_full": "some summary",
+            "description_full": "QA Tester com experiência em Jira, testes automatizados com pytest, Postman e JMeter. Conhecimento em testes de performance e qualidade de software é essencial.",
         },
         {
             "url": (
@@ -65,7 +65,7 @@ def populate_database_with_thecnical_jobs():
                 "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong_url.com"
             ),
             "description": description4,
-            "description_full": "some summary",
+            "description_full": "Designer UX/UI com experiência em Figma, Adobe XD e prototipagem. Desenvolva interfaces incríveis com conhecimento de design responsivo e acessibilidade.",
         },
     ]
     populate_database_with_desired_jobs(positions)

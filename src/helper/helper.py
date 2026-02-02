@@ -61,12 +61,12 @@ def save_description_to_database(url, description):
     try:
         with Connection.get_database_connection().connect() as connection:
             info(f"Saving data from '{url}'...")
-            description_full = summarize_text(description)
-            description = data_pre_processing(description)
+            description_processed = data_pre_processing(description)
+            # Store the original description in description_full
             connection.execute(
                 text(
                     f"insert into {TABLE_NAME} (url, description, description_full)"
-                    f" values ('{url}', '{description}', '{description_full}')"
+                    f" values ('{url}', '{description_processed}', '{description}')"
                 )
             )
             connection.commit()

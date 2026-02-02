@@ -3,7 +3,6 @@ from math import isnan
 from scipy.spatial import distance
 from sklearn.feature_extraction.text import CountVectorizer
 from src.helper.helper import data_pre_processing
-import re
 
 
 class Similarity:
@@ -23,6 +22,7 @@ class Similarity:
         for row in positions:
             url = row[0]
             description = row[1]
+            description_full = row[2]
             if not description:
                 continue
             new_list = [resume_processed, description]
@@ -41,13 +41,12 @@ class Similarity:
             else:
                 d = float(round(d * 100, 1))
 
-            # remove it
-            s = re.sub(r"[^\x00-\x7F]+", "", row[2])
+            # Use the original full description
             result.append(
                 {
                     "url": url,
                     "similarity": d,
-                    "summary": s,
+                    "summary": description_full,
                 }
             )
 

@@ -40,6 +40,7 @@ dictConfig(
 
 app = Flask(__name__, static_folder="static", static_url_path="")
 app.config["JSON_SORT_KEYS"] = False
+app.config["JSON_AS_ASCII"] = False
 cors = CORS(app)
 
 path.append(ROOT_DIR)
@@ -171,7 +172,7 @@ def search():
         comparison = literal_eval(
             __search(resume, condition, languages[language])[0]
             .response[0]
-            .decode("ascii", errors="replace")
+            .decode("utf-8")
         )
         # return comparison
 
